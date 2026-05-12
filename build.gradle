@@ -1,0 +1,30 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.6'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.springRest'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+		implementation 'com.h2database:h2:2.2.224'  // latest stable version
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.0.6")
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	implementation("org.springframework.boot:spring-boot-starter-data-rest:4.0.6")
+	implementation("org.springframework.boot:spring-boot-starter-web:4.0.5")
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
