@@ -2,7 +2,9 @@ package com.springRest.demo.controller;
 
 import com.springRest.demo.entity.Employee;
 import com.springRest.demo.service.EmployeeService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,5 +51,12 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/get-csrf-token")
+    public CsrfToken getCsrfToken(HttpServletRequest httpServletRequest) {
+        return (CsrfToken) httpServletRequest.getAttribute("_csrf");
+    }
+
+
 
 }
